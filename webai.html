@@ -1,0 +1,1958 @@
+﻿<div>
+    <div>
+        <div>
+            <div>
+                <div>
+                    <div>
+                        <div>
+                            <div>
+                                <div>
+                                    <div>
+                                        <div>
+                                            <meta charset="UTF-8">
+                                            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<title></title>
+<style type="text/css">
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Arial', 'Helvetica', sans-serif;
+        margin: 0 auto;
+        padding: 0;
+        background: linear-gradient(180deg, #cce5ff, #ffffff);
+        color: #0f172a;
+        transition: background 0.3s, color 0.3s;
+        position: relative;
+        overflow-x: hidden;
+        font-size: 18px;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+        max-width: 1000px;
+    }
+
+    main {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+
+    body.dark {
+        background: linear-gradient(180deg, #1e293b, #334155);
+        color: #e2e8f0;
+    }
+
+    .emoji-bg {
+        position: absolute;
+        font-size: 40px;
+        opacity: 0.4;
+        color: #2563eb;
+        pointer-events: none;
+        z-index: -1;
+        animation: float-rotate 15s infinite ease-in-out;
+    }
+
+    .emoji-bg.dark {
+        opacity: 0.5;
+        color: #94a3b8;
+    }
+
+    .emoji-bg:nth-child(1) {
+        top: 5%;
+        left: 2%;
+        animation-delay: 0s;
+    }
+
+    .emoji-bg:nth-child(2) {
+        top: 15%;
+        left: 5%;
+        animation-delay: -1s;
+    }
+
+    .emoji-bg:nth-child(3) {
+        top: 25%;
+        left: 8%;
+        animation-delay: -2s;
+    }
+
+    .emoji-bg:nth-child(4) {
+        top: 35%;
+        left: 3%;
+        animation-delay: -3s;
+    }
+
+    .emoji-bg:nth-child(5) {
+        top: 45%;
+        left: 6%;
+        animation-delay: -4s;
+    }
+
+    .emoji-bg:nth-child(6) {
+        top: 55%;
+        left: 4%;
+        animation-delay: -5s;
+    }
+
+    .emoji-bg:nth-child(7) {
+        top: 65%;
+        left: 7%;
+        animation-delay: -6s;
+    }
+
+    .emoji-bg:nth-child(8) {
+        top: 75%;
+        left: 2%;
+        animation-delay: -7s;
+    }
+
+    .emoji-bg:nth-child(9) {
+        top: 10%;
+        left: 92%;
+        animation-delay: -8s;
+    }
+
+    .emoji-bg:nth-child(10) {
+        top: 20%;
+        left: 95%;
+        animation-delay: -9s;
+    }
+
+    .emoji-bg:nth-child(11) {
+        top: 30%;
+        left: 90%;
+        animation-delay: -10s;
+    }
+
+    .emoji-bg:nth-child(12) {
+        top: 40%;
+        left: 93%;
+        animation-delay: -11s;
+    }
+
+    .emoji-bg:nth-child(13) {
+        top: 50%;
+        left: 91%;
+        animation-delay: -12s;
+    }
+
+    .emoji-bg:nth-child(14) {
+        top: 60%;
+        left: 94%;
+        animation-delay: -13s;
+    }
+
+    .emoji-bg:nth-child(15) {
+        top: 70%;
+        left: 92%;
+        animation-delay: -14s;
+    }
+
+    .emoji-bg:nth-child(16) {
+        top: 80%;
+        left: 90%;
+        animation-delay: -15s;
+    }
+
+    .emoji-bg:nth-child(17) {
+        top: 85%;
+        left: 5%;
+        animation-delay: -16s;
+    }
+
+    .emoji-bg:nth-child(18) {
+        top: 90%;
+        left: 10%;
+        animation-delay: -17s;
+    }
+
+    .emoji-bg:nth-child(19) {
+        top: 12%;
+        left: 88%;
+        animation-delay: -18s;
+    }
+
+    .emoji-bg:nth-child(20) {
+        top: 22%;
+        left: 85%;
+        animation-delay: -19s;
+    }
+
+    .emoji-bg:nth-child(21) {
+        top: 32%;
+        left: 87%;
+        animation-delay: -20s;
+    }
+
+    .emoji-bg:nth-child(22) {
+        top: 42%;
+        left: 89%;
+        animation-delay: -16s;
+    }
+
+    .emoji-bg:nth-child(23) {
+        top: 52%;
+        left: 93%;
+        animation-delay: -17s;
+    }
+
+    .emoji-bg:nth-child(24) {
+        top: 62%;
+        left: 91%;
+        animation-delay: -18s;
+    }
+
+    .emoji-bg:nth-child(25) {
+        top: 72%;
+        left: 95%;
+        animation-delay: -19s;
+    }
+
+    @keyframes float-rotate {
+        0% {
+            transform: translateY(0) rotate(0deg);
+        }
+
+        50% {
+            transform: translateY(-30px) rotate(15deg);
+        }
+
+        100% {
+            transform: translateY(0) rotate(0deg);
+        }
+    }
+
+    .sidebar {
+        position: fixed;
+        top: 25%;
+        right: 0;
+        width: 30px;
+        height: 50%;
+        background: transparent;
+        border: 2px solid #2563eb;
+        border-radius: 5px;
+        box-shadow: -2px 0 5px rgba(0, 0, 0, 0.1);
+        z-index: 100;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding-top: 10px;
+    }
+
+    .sidebar.dark {
+        border-color: #1e40af;
+    }
+
+    .progress-bar {
+        width: 8px;
+        height: calc(100% - 60px);
+        background: #e2e8f0;
+        border-radius: 5px;
+        position: relative;
+    }
+
+    .progress-bar.dark {
+        background: #475569;
+    }
+
+    .progress-fill {
+        width: 100%;
+        background: #34d399;
+        border-radius: 5px;
+        position: absolute;
+        bottom: 0;
+        transition: height 0.5s ease-in-out;
+    }
+
+    #theme-toggle {
+        background: #ffda6a;
+        color: #0f172a;
+        border: none;
+        border-radius: 15px;
+        padding: 5px;
+        margin-top: 10px;
+        cursor: pointer;
+        font-size: 16px;
+        width: 24px;
+        height: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background 0.3s, color 0.3s;
+    }
+
+    .dark #theme-toggle {
+        background: #475569;
+        color: #e2e8f0;
+    }
+
+    #theme-toggle:hover {
+        background: #ffffff;
+    }
+
+    .dark #theme-toggle:hover {
+        background: #64748b;
+    }
+
+    header {
+        background: #2563eb;
+        color: white;
+        padding: 20px 0;
+        text-align: center;
+        width: 95%;
+        max-width: 900px;
+        margin: 0 auto;
+        position: relative;
+        border-radius: 0;
+        box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    header.dark {
+        background: #1e40af;
+    }
+
+    header h1 {
+        margin: 10px 0;
+        font-size: 2.5em;
+        letter-spacing: 1px;
+    }
+
+    header h2 {
+        margin: 5px 0;
+        font-size: 2em;
+        color: #ffda6a;
+    }
+
+    main {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 20px;
+    }
+
+    .topic {
+        background: white;
+        margin: 20px 0;
+        padding: 20px;
+        border-radius: 16px;
+        box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+        max-width: 900px;
+        width: 95%;
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.6s ease-out, box-shadow 0.3s, transform 0.3s;
+        position: relative;
+        z-index: 1;
+    }
+
+    .topic:hover {
+        box-shadow: 0px 6px 20px rgba(37, 99, 235, 0.4);
+        transform: scale(1.02);
+        z-index: 10;
+    }
+
+    .topic.dark {
+        background: #334155;
+        color: #e2e8f0;
+    }
+
+    .topic.dark:hover {
+        box-shadow: 0px 6px 20px rgba(96, 165, 250, 0.4);
+    }
+
+    .topic.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .topic-heading {
+        background: #dbeafe;
+        border: 2px solid #2563eb;
+        border-radius: 8px;
+        padding: 10px;
+        text-align: center;
+        margin-bottom: 15px;
+        transition: box-shadow 0.3s, transform 0.3s;
+        position: relative;
+        z-index: 5;
+    }
+
+    .topic-heading:hover {
+        box-shadow: 0px 4px 15px rgba(37, 99, 235, 0.5);
+        transform: scale(1.03);
+        z-index: 15;
+    }
+
+    .topic-heading.dark {
+        background: #1e293b;
+        border-color: #60a5fa;
+    }
+
+    .topic-heading.dark:hover {
+        box-shadow: 0px 4px 15px rgba(96, 165, 250, 0.5);
+    }
+
+    .topic-heading h2 {
+        margin: 0;
+        color: #2563eb;
+        font-size: 2em;
+    }
+
+    .dark .topic-heading h2 {
+        color: #60a5fa;
+    }
+
+    .topic-content {
+        padding: 0 10px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+    }
+
+    .topic-content p,
+    .topic-content li {
+        font-size: 18px;
+    }
+
+    .topic-content iframe {
+        width: 100%;
+        max-width: 700px;
+        height: 400px;
+        border: none;
+        border-radius: 10px;
+        margin: 10px 0;
+    }
+
+    .quiz-container {
+        width: 100%;
+        max-width: 600px;
+        background: #f1f5f9;
+        padding: 20px;
+        border-radius: 10px;
+        margin-top: 20px;
+    }
+
+    .dark .quiz-container {
+        background: #475569;
+    }
+
+    .quiz-question {
+        margin-bottom: 20px;
+    }
+
+    .quiz-question p {
+        margin: 0 0 10px 0;
+        font-weight: bold;
+    }
+
+    .quiz-question label {
+        display: block;
+        margin: 5px 0;
+        cursor: pointer;
+    }
+
+    .quiz-question input[type="radio"] {
+        margin-right: 10px;
+    }
+
+    #quiz-submit {
+        background: #2563eb;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        padding: 10px 20px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: background 0.3s;
+    }
+
+    .dark #quiz-submit {
+        background: #60a5fa;
+    }
+
+    #quiz-submit:hover {
+        background: #1e40af;
+    }
+
+    .dark #quiz-submit:hover {
+        background: #3b82f6;
+    }
+
+    #quiz-result {
+        margin-top: 20px;
+        font-size: 18px;
+        font-weight: bold;
+        text-align: center;
+        display: none;
+    }
+
+    .key-takeaways {
+        font-family: 'Arial', sans-serif;
+        padding: 20px;
+        background: #f9f9f9;
+        width: 100%;
+        max-width: 100%;
+        margin: 0 auto;
+        border-radius: 10px;
+    }
+
+    .dark .key-takeaways {
+        background: #475569;
+    }
+
+    .key-takeaways h2 {
+        text-align: center;
+        color: #333;
+        margin-bottom: 20px;
+    }
+
+    .dark .key-takeaways h2 {
+        color: #e2e8f0;
+    }
+
+    .key-takeaways ul {
+        max-width: 700px;
+        margin: 20px auto;
+        padding: 0;
+        list-style: none;
+        line-height: 1.8;
+        font-size: 16px;
+        color: #444;
+    }
+
+    .dark .key-takeaways ul {
+        color: #e2e8f0;
+    }
+
+    .key-takeaways ul li {
+        position: relative;
+        padding-left: 20px;
+        transition: all 0.3s ease;
+    }
+
+    .key-takeaways ul li:hover {
+        background: #dbeafe;
+        color: #2563eb;
+        transform: scale(1.02);
+    }
+
+    .dark .key-takeaways ul li:hover {
+        background: #1e293b;
+        color: #60a5fa;
+    }
+
+    .key-takeaways ul li::before {
+        content: "→";
+        position: absolute;
+        left: 0;
+        color: #2563eb;
+    }
+
+    .dark .key-takeaways ul li::before {
+        color: #60a5fa;
+    }
+
+    .freelancer-website {
+        font-family: 'Arial', sans-serif;
+        padding: 30px;
+        background: #f4f7fb;
+        width: 100%;
+        max-width: 100%;
+        margin: 0 auto;
+        border-radius: 10px;
+    }
+
+    .dark .freelancer-website {
+        background: #1e293b;
+    }
+
+    .freelancer-website h2 {
+        text-align: center;
+        color: #222;
+        margin-bottom: 20px;
+    }
+
+    .dark .freelancer-website h2 {
+        color: #e2e8f0;
+    }
+
+    .freelancer-website ul {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 0;
+        list-style: none;
+        line-height: 1.8;
+        font-size: 17px;
+        color: #444;
+    }
+
+    .dark .freelancer-website ul {
+        color: #e2e8f0;
+    }
+
+    .freelancer-website ul li {
+        position: relative;
+        padding-left: 20px;
+        transition: all 0.3s ease;
+    }
+
+    .freelancer-website ul li:hover {
+        background: #dbeafe;
+        color: #2563eb;
+        transform: scale(1.02);
+    }
+
+    .dark .freelancer-website ul li:hover {
+        background: #1e293b;
+        color: #60a5fa;
+    }
+
+    .freelancer-website ul li::before {
+        content: "→";
+        position: absolute;
+        left: 0;
+        color: #2563eb;
+    }
+
+    .dark .freelancer-website ul li::before {
+        color: #60a5fa;
+    }
+
+    .freelancer-website p {
+        text-align: center;
+        margin-top: 25px;
+        font-size: 16px;
+        color: #333;
+    }
+
+    .dark .freelancer-website p {
+        color: #e2e8f0;
+    }
+
+    footer {
+        background: #2563eb;
+        color: white;
+        text-align: center;
+        padding: clamp(15px, 1.5vw, 18px);
+        margin-top: clamp(40px, 3vw, 48px);
+        border-radius: 20px 20px 0 0;
+        font-size: clamp(14px, 1.2vw, 18px);
+        box-shadow: 0px -4px 10px rgba(0, 0, 0, 0.2);
+        width: 95%;
+        max-width: 900px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    footer.dark {
+        background: #1e40af;
+    }
+
+    footer p {
+        margin: clamp(5px, 0.5vw, 6px) 0;
+    }
+
+    #back-to-top {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background: #2563eb;
+        color: white;
+        border: none;
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        font-size: 20px;
+        cursor: pointer;
+        transition: transform 0.3s;
+        display: none;
+        z-index: 200;
+    }
+
+    .dark #back-to-top {
+        background: #60a5fa;
+    }
+
+    .dark #back-to-top:hover {
+        background: #3b82f6;
+    }
+
+    @media (max-width: 600px) {
+        body {
+            font-size: 16px;
+        }
+
+        .emoji-bg {
+            font-size: 30px;
+        }
+
+        .sidebar {
+            width: 100%;
+            height: 60px;
+            top: auto;
+            bottom: 0;
+            border: none;
+            background: #2563eb;
+            border-radius: 0;
+            padding: 5px;
+            flex-direction: row;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sidebar.dark {
+            background: #1e40af;
+            border: none;
+        }
+
+        .progress-bar {
+            width: 40%;
+            height: 10px;
+            margin: 0;
+        }
+
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            bottom: auto;
+            left: 0;
+            transition: width 0.5s ease-in-out;
+        }
+
+        #theme-toggle {
+            margin-top: 0;
+        }
+
+        header h1 {
+            font-size: 2em;
+        }
+
+        header h2 {
+            font-size: 1.5em;
+        }
+
+        .topic-heading h2 {
+            font-size: 1.5em;
+        }
+
+        .topic-content p,
+        .topic-content li {
+            font-size: 16px;
+        }
+
+        .topic-content iframe {
+            max-width: 100%;
+            height: 400px;
+        }
+
+        .quiz-container {
+            padding: 15px;
+        }
+
+        #quiz-submit {
+            padding: 8px 16px;
+            font-size: 14px;
+        }
+
+        .key-takeaways ul {
+            font-size: 14px;
+        }
+
+        .freelancer-website ul {
+            font-size: 15px;
+        }
+
+        .freelancer-website p {
+            font-size: 14px;
+        }
+    }
+
+    @media (min-width: 601px) and (max-width: 1200px) {
+        body {
+            font-size: 18px;
+            max-width: 1200px;
+        }
+
+        header,
+        footer {
+            max-width: 1100px;
+        }
+
+        .topic {
+            max-width: 1100px;
+        }
+
+        .key-takeaways ul {
+            font-size: 16px;
+        }
+
+        .freelancer-website ul {
+            font-size: 17px;
+        }
+
+        .freelancer-website p {
+            font-size: 16px;
+        }
+    }
+
+    @media (min-width: 1201px) and (max-width: 1920px) {
+        body {
+            font-size: 20px;
+            max-width: 1800px;
+        }
+
+        header,
+        footer {
+            max-width: 1700px;
+        }
+
+        .topic {
+            max-width: 1700px;
+        }
+
+        header h1 {
+            font-size: 3em;
+        }
+
+        header h2 {
+            font-size: 2.2em;
+        }
+
+        .topic-heading h2 {
+            font-size: 2.2em;
+        }
+
+        .topic-content p,
+        .topic-content li {
+            font-size: 20px;
+        }
+
+        .quiz-container {
+            font-size: 18px;
+        }
+
+        #quiz-submit {
+            font-size: 18px;
+            padding: 12px 24px;
+        }
+
+        .key-takeaways ul {
+            font-size: 18px;
+        }
+
+        .freelancer-website ul {
+            font-size: 19px;
+        }
+
+        .freelancer-website p {
+            font-size: 18px;
+        }
+
+        .emoji-bg {
+            font-size: 50px;
+        }
+    }
+
+    @media (min-width: 1921px) and (max-width: 2650px) {
+        body {
+            font-size: 22px;
+            max-width: 2400px;
+        }
+
+        header,
+        footer {
+            max-width: 2300px;
+        }
+
+        .topic {
+            max-width: 2300px;
+        }
+
+        header h1 {
+            font-size: 3.2em;
+        }
+
+        header h2 {
+            font-size: 2.4em;
+        }
+
+        .topic-heading h2 {
+            font-size: 2.4em;
+        }
+
+        .topic-content p,
+        .topic-content li {
+            font-size: 22px;
+        }
+
+        .quiz-container {
+            font-size: 20px;
+        }
+
+        #quiz-submit {
+            font-size: 20px;
+            padding: 14px 28px;
+        }
+
+        .key-takeaways ul {
+            font-size: 20px;
+        }
+
+        .freelancer-website ul {
+            font-size: 21px;
+        }
+
+        .freelancer-website p {
+            font-size: 20px;
+        }
+
+        .emoji-bg {
+            font-size: 60px;
+        }
+    }
+</style>
+<div class="emoji-bg">🎡</div>
+
+<div class="emoji-bg">🐶</div>
+
+<div class="emoji-bg">🚀</div>
+
+<div class="emoji-bg">🏀</div>
+
+<div class="emoji-bg">🎨</div>
+
+<div class="emoji-bg">🎵</div>
+
+<div class="emoji-bg">🌍</div>
+
+<div class="emoji-bg">🌟</div>
+
+<div class="emoji-bg">🎉</div>
+
+<div class="emoji-bg">🪄</div>
+
+<div class="emoji-bg">🌈</div>
+
+<div class="emoji-bg">🔥</div>
+
+<div class="emoji-bg">💡</div>
+
+<div class="emoji-bg">🎈</div>
+
+<div class="emoji-bg">🌊</div>
+
+<div class="emoji-bg">✨</div>
+
+<div class="emoji-bg">⚡️</div>
+
+<div class="emoji-bg">🚀</div>
+
+<div class="emoji-bg">🎉</div>
+
+<div class="emoji-bg">🪄</div>
+
+<div class="emoji-bg">🌈</div>
+
+<div class="emoji-bg">🔥</div>
+
+<div class="emoji-bg">💡</div>
+
+<div class="emoji-bg">🎨</div>
+
+<div class="emoji-bg">🦄</div>
+
+<div class="sidebar">
+    <div class="progress-bar">
+        <div class="progress-fill" style="height: 41.6918%;">&nbsp;</div>
+    </div>
+    <button id="theme-toggle">🌙</button>
+</div>
+<!-- GUSTORA THEMED FULLSCREEN BUTTON -->
+
+<div id="gustoraFullscreenBtn"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+        stroke-width="2.6" viewbox="0 0 24 24">
+        <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
+    </svg></div>
+<style type="text/css">
+    #gustoraFullscreenBtn {
+        position: fixed;
+        top: 24px;
+        right: 24px;
+        z-index: 99999;
+        width: 68px;
+        height: 68px;
+        background: linear-gradient(135deg, var(--brand-gold), #c9a100);
+        border: 4px solid white;
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow:
+            0 10px 30px rgba(170, 138, 0, 0.5),
+            0 0 30px rgba(255, 215, 0, 0.4),
+            inset 0 0 20px rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+        animation: gentlePulse 4s infinite ease-in-out;
+    }
+
+    #gustoraFullscreenBtn:hover {
+        transform: scale(1.18) rotate(8deg);
+        box-shadow:
+            0 20px 50px rgba(170, 138, 0, 0.7),
+            0 0 50px var(--glow-gold),
+            0 0 60px var(--glow-red);
+        border-color: var(--brand-red);
+    }
+
+    #gustoraFullscreenBtn svg {
+        width: 38px;
+        height: 38px;
+        stroke: #000;
+        filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+    }
+
+    /* Subtle floating + sauce-red glow on hover */
+    @keyframes gentlePulse {
+
+        0%,
+        100% {
+            box-shadow: 0 10px 30px rgba(170, 138, 0, 0.5), 0 0 30px rgba(255, 215, 0, 0.4), inset 0 0 20px rgba(255, 255, 255, 0.4);
+        }
+
+        50% {
+            box-shadow: 0 15px 40px rgba(170, 138, 0, 0.6), 0 0 40px rgba(225, 37, 27, 0.3), inset 0 0 25px rgba(255, 255, 255, 0.5);
+        }
+    }
+
+    /* Optional: tiny pasta particle burst when entering fullscreen */
+    #gustoraFullscreenBtn:active {
+        transform: scale(0.95);
+    }
+</style>
+<script>
+    // Gustora-themed Fullscreen Toggle (works on all modern browsers + mobile)
+    document.getElementById('gustoraFullscreenBtn').addEventListener('click', () => {
+        if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen?.() ||
+                document.documentElement.webkitRequestFullscreen?.() ||
+                document.documentElement.msRequestFullscreen?.();
+        } else {
+            document.exitFullscreen?.() ||
+                document.webkitExitFullscreen?.() ||
+                document.msExitFullscreen?.();
+        }
+    });
+</script>
+<header>
+    <h2><strong><span style="font-size:48px;">Explore AI Website Creation</span></strong></h2>
+</header>
+<!-- NOTES BUTTON (BOTTOM LEFT) -->
+
+<p><button aria-label="Notes" id="notesBtn"><img alt="Notes"
+            src="https://login.skillizee.io/s/articles/6971c474348e12598d489e16/images/notes.png" /></button><!-- NOTES PANEL --></p>
+
+<div class="hidden" id="notesPanel"><!-- Header -->
+    <div class="notes-header"><img alt="Note Icon" src="https://login.skillizee.io/s/articles/6971c474348e12598d489e16/images/notes.png" />
+        <span>My Notes</span><button id="closeNotes">✕</button></div>
+    <!-- Text Area --><textarea id="notesArea" placeholder="Please enter notes here"></textarea><!-- Actions -->
+
+    <div class="notes-actions"><button id="downloadNotes">Download</button><button id="clearNotes">Clear</button></div>
+</div>
+<style type="text/css">
+    /* NOTES BUTTON */
+    #notesBtn {
+        position: fixed;
+        bottom: 24px;
+        left: 24px;
+        z-index: 2147483647;
+        width: 68px;
+        height: 68px;
+        border-radius: 50%;
+        background: white;
+        border: 4px solid #2563eb;
+        box-shadow:
+            0 10px 30px rgba(37, 99, 235, 0.5),
+            0 0 30px rgba(255, 218, 106, 0.7);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.35s ease;
+    }
+
+    #notesBtn:hover {
+        transform: scale(1.15) rotate(-6deg);
+        box-shadow:
+            0 15px 45px rgba(37, 99, 235, 0.7),
+            0 0 50px rgba(255, 218, 106, 0.9);
+    }
+
+    #notesBtn img {
+        width: 34px;
+        height: 34px;
+    }
+
+    /* NOTES PANEL */
+    #notesPanel {
+        position: fixed;
+        bottom: 110px;
+        left: 24px;
+        width: 360px;
+        max-width: 90vw;
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(14px);
+        border-radius: 18px;
+        border: 3px solid #2563eb;
+        box-shadow: 0 20px 60px rgba(37, 99, 235, 0.35);
+        z-index: 2147483647;
+        display: flex;
+        flex-direction: column;
+        animation: slideUp 0.35s ease;
+    }
+
+    body.dark #notesPanel {
+        background: rgba(51, 65, 85, 0.95);
+        border-color: #60a5fa;
+    }
+
+    /* Header */
+    .notes-header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 14px 16px;
+        border-bottom: 2px solid rgba(37, 99, 235, 0.3);
+        font-weight: 700;
+        color: #2563eb;
+    }
+
+    body.dark .notes-header {
+        color: #93c5fd;
+    }
+
+    .notes-header img {
+        width: 28px;
+        height: 28px;
+    }
+
+    #closeNotes {
+        margin-left: auto;
+        background: none;
+        border: none;
+        font-size: 20px;
+        cursor: pointer;
+        color: inherit;
+    }
+
+    /* Textarea */
+    #notesArea {
+        min-height: 180px;
+        padding: 16px;
+        border: none;
+        resize: none;
+        font-size: 18px;
+        background: transparent;
+        color: #0f172a;
+        outline: none;
+    }
+
+    body.dark #notesArea {
+        color: #e2e8f0;
+    }
+
+    /* Actions */
+    .notes-actions {
+        display: flex;
+        gap: 12px;
+        padding: 14px 16px;
+        border-top: 2px solid rgba(37, 99, 235, 0.3);
+    }
+
+    .notes-actions button {
+        flex: 1;
+        padding: 10px;
+        border-radius: 10px;
+        border: none;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.25s ease;
+    }
+
+    #downloadNotes {
+        background: #34d399;
+        color: #064e3b;
+    }
+
+    #downloadNotes:hover {
+        background: #10b981;
+    }
+
+    #clearNotes {
+        background: #f87171;
+        color: #7f1d1d;
+    }
+
+    #clearNotes:hover {
+        background: #ef4444;
+    }
+
+    /* Animation */
+    @keyframes slideUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px) scale(0.95);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+
+    .hidden {
+        display: none !important;
+    }
+</style>
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const notesBtn = document.getElementById("notesBtn");
+        const notesPanel = document.getElementById("notesPanel");
+        const closeNotes = document.getElementById("closeNotes");
+        const notesArea = document.getElementById("notesArea");
+        const clearBtn = document.getElementById("clearNotes");
+        const downloadBtn = document.getElementById("downloadNotes");
+
+        /* 🔥 Escape stacking contexts */
+        document.body.appendChild(notesPanel);
+
+        const STORAGE_KEY = "web_wonders_notes";
+
+        notesArea.value = localStorage.getItem(STORAGE_KEY) || "";
+
+        notesBtn.addEventListener("click", () => {
+            notesPanel.classList.toggle("hidden");
+        });
+
+        closeNotes.addEventListener("click", () => {
+            notesPanel.classList.add("hidden");
+        });
+
+        notesArea.addEventListener("input", () => {
+            localStorage.setItem(STORAGE_KEY, notesArea.value);
+        });
+
+        clearBtn.addEventListener("click", () => {
+            if (confirm("Clear all notes?")) {
+                notesArea.value = "";
+                localStorage.removeItem(STORAGE_KEY);
+            }
+        });
+
+        downloadBtn.addEventListener("click", () => {
+            const blob = new Blob([notesArea.value], { type: "text/plain" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "web-wonders-notes.txt";
+            a.click();
+            URL.revokeObjectURL(url);
+        });
+    });
+</script>
+<main>
+    <section class="topic visible">
+        <div class="topic-heading">
+            <h2>Activities</h2>
+        </div>
+
+        <div class="topic-content">
+            <h3>Videos to Watch</h3>
+            <iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen="" src="https://www.youtube.com/embed/SRalozNuJAs?rel=0"
+                title="How to Create a Website with AI in Minutes | Gamma App"></iframe>
+
+            <section class="key-takeaways">
+                <h2><span style="font-size:18px;">Key Takeaways</span></h2>
+
+                <ul>
+                    <li><span style="font-size:18px;">Create websites in minutes &ndash; no coding or design skills
+                            needed.</span></li>
+                    <li><span style="font-size:18px;">Start with a prompt, paste text, or upload a file/URL.</span></li>
+                    <li><span style="font-size:18px;">Gamma auto-builds the outline and adds images for you.</span></li>
+                    <li><span style="font-size:18px;">Choose professional themes and add your own branding.</span></li>
+                    <li><span style="font-size:18px;">Add pages, edit with AI, connect a domain, and publish
+                            easily.</span></li>
+                </ul>
+            </section>
+            <iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen="" src="https://www.youtube.com/embed/fO2cnUYl3Jc?rel=0"
+                title="How to Use Gamma AI to Build a Freelance Website That Attracts Clients Fast"></iframe>
+
+            <section class="key-takeaways">
+                <h2><span style="font-size:18px;">Why Every Freelancer Needs a Website</span></h2>
+
+                <ul>
+                    <li><span style="font-size:18px;">Your website is your <strong>online storefront</strong> &ndash; it
+                            builds trust and acts as your sales machine.</span></li>
+                    <li><span style="font-size:18px;">Creating a site helps you <strong>step into your professional
+                                identity</strong> and boosts confidence.</span></li>
+                    <li><span style="font-size:18px;">With <strong>AI-powered Gamma</strong>, you can build a freelance
+                            website in minutes &ndash; no coding needed.</span></li>
+                    <li><span style="font-size:18px;">Structure your site using the <strong>StoryBrand method</strong>:
+                            show client problems, your solution, process, and clear call-to-actions.</span></li>
+                    <li><span style="font-size:18px;">Add <strong>testimonials, stats, or results</strong> to prove
+                            credibility (even if you&rsquo;re new).</span></li>
+                    <li><span style="font-size:18px;">Gamma sites are <strong>mobile-ready, customizable, and
+                                visual</strong> with AI-generated images.</span></li>
+                    <li><span style="font-size:18px;">Editing is simple &ndash; change text, images, or layout with just
+                            a click.</span></li>
+                </ul>
+            </section>
+            <iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen="" src="https://www.youtube.com/embed/csEVzUwR2e8?si=ZwKTy9MlEYlmftIQ?rel=0"
+                title="Gamma AI Features for Website Creation"></iframe>
+
+            <section class="key-takeaways">
+                <h2><span style="font-size:18px;">More Cool Things Gamma Can Do</span></h2>
+
+                <ul>
+                    <li><span style="font-size:18px;">Edit your whole project, one card, or just selected text with
+                            Gamma&rsquo;s AI.</span></li>
+                    <li><span style="font-size:18px;">AI can fix spelling, grammar, and improve your writing
+                            instantly.</span></li>
+                    <li><span style="font-size:18px;">Translate your content into 60+ languages with one click.</span>
+                    </li>
+                    <li><span style="font-size:18px;">Expand or shorten your text while keeping the main idea.</span>
+                    </li>
+                    <li><span style="font-size:18px;">Simplify complex language to make it easier to understand.</span>
+                    </li>
+                    <li><span style="font-size:18px;">Add details or examples to make your content more specific.</span>
+                    </li>
+                    <li><span style="font-size:18px;">Turn text into bullet points or sections for better
+                            organization.</span></li>
+                    <li><span style="font-size:18px;">Get smart summaries of long content quickly.</span></li>
+                    <li><span style="font-size:18px;">Try different layouts suggested by AI to improve design.</span>
+                    </li>
+                </ul>
+            </section>
+
+            <h3><span style="font-size:18px;">Chapter Quiz</span></h3>
+
+            <div class="quiz-container">
+                <div class="quiz-question">
+                    <p><span style="font-size:18px;">1. What is a key benefit of using AI tools like Gamma for website
+                            creation?</span></p>
+                    <span style="font-size:18px;"><label><input name="q1" type="radio" value="a" /> a) Requires advanced
+                            coding skills</label> <label><input name="q1" type="radio" value="b" /> b) Speeds up the
+                            design process</label> <label><input name="q1" type="radio" value="c" /> c) Increases server
+                            costs</label></span>
+                </div>
+
+                <div class="quiz-question">
+                    <p><span style="font-size:18px;">2. How can Gamma AI help freelancers attract clients?</span></p>
+                    <span style="font-size:18px;"><label><input name="q2" type="radio" value="a" /> a) By creating
+                            visually appealing websites quickly</label> <label><input name="q2" type="radio"
+                                value="b" /> b) Only for hosting websites</label> <label><input name="q2" type="radio"
+                                value="c" /> c) By automating client meetings</label></span>
+                </div>
+
+                <div class="quiz-question">
+                    <p><span style="font-size:18px;">3. What type of content can Gamma AI generate for websites?</span>
+                    </p>
+                    <span style="font-size:18px;"><label><input name="q3" type="radio" value="a" /> a) Only text
+                            content</label> <label><input name="q3" type="radio" value="b" /> b) Text, images, and
+                            layouts</label> <label><input name="q3" type="radio" value="c" /> c) Only database
+                            scripts</label></span>
+                </div>
+                <span style="font-size:18px;"><button id="quiz-submit">Submit</button></span>
+
+                <div id="quiz-result">&nbsp;</div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <p><span style="font-size:18px;">Great job exploring AI website creation today! Keep learning and building!</span>
+    </p>
+
+    <p><span style="font-size:18px;">SkilliZee&#39;s Virtual Skill Based Project Learning</span></p>
+</footer>
+
+<p><button id="back-to-top">&uarr;</button>
+    <script>
+        // Theme toggle
+        const themeToggle = document.getElementById('theme-toggle');
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark');
+            document.querySelector('.sidebar').classList.toggle('dark');
+            document.querySelector('.progress-bar').classList.toggle('dark');
+            document.querySelector('header').classList.toggle('dark');
+            document.querySelectorAll('.topic').forEach(topic => topic.classList.toggle('dark'));
+            document.querySelectorAll('.topic-heading').forEach(heading => heading.classList.toggle('dark'));
+            document.querySelectorAll('.emoji-bg').forEach(emoji => emoji.classList.toggle('dark'));
+            document.querySelector('.quiz-container').classList.toggle('dark');
+            document.querySelector('#quiz-submit').classList.toggle('dark');
+            document.querySelectorAll('.key-takeaways').forEach(section => section.classList.toggle('dark'));
+            document.querySelector('.freelancer-website').classList.toggle('dark');
+            document.querySelector('footer').classList.toggle('dark');
+            document.querySelector('#back-to-top').classList.toggle('dark');
+            themeToggle.textContent = document.body.classList.contains('dark') ? '☀️' : '🌙';
+        });
+        // Progress bar on scroll
+        window.addEventListener('scroll', () => {
+            const winScroll = document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            const progressFill = document.querySelector('.progress-fill');
+            if (window.innerWidth <= 600) {
+                progressFill.style.width = scrolled + '%';
+            } else {
+                progressFill.style.height = scrolled + '%';
+            }
+        });
+        // Back to top button
+        const backToTop = document.getElementById('back-to-top');
+        window.addEventListener('scroll', () => {
+            backToTop.style.display = window.scrollY > 300 ? 'block' : 'none';
+        });
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        // Animate topics on scroll
+        const topics = document.querySelectorAll('.topic');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+        topics.forEach(topic => observer.observe(topic));
+        // Quiz logic
+        const quizSubmit = document.getElementById('quiz-submit');
+        const quizResult = document.getElementById('quiz-result');
+        quizSubmit.addEventListener('click', () => {
+            const answers = {
+                q1: 'b', // Speeds up the design process
+                q2: 'a', // By creating visually appealing websites quickly
+                q3: 'b' // Text, images, and layouts
+            };
+            let score = 0;
+            const userAnswers = {
+                q1: document.querySelector('input[name="q1"]:checked')?.value,
+                q2: document.querySelector('input[name="q2"]:checked')?.value,
+                q3: document.querySelector('input[name="q3"]:checked')?.value
+            };
+            if (!userAnswers.q1 || !userAnswers.q2 || !userAnswers.q3) {
+                quizResult.textContent = 'Please answer all questions!';
+                quizResult.style.display = 'block';
+                return;
+            }
+            for (const question in answers) {
+                if (userAnswers[question] === answers[question]) {
+                    score++;
+                }
+            }
+            quizResult.textContent = `You scored ${score} out of 3! ${score === 3 ? 'Great job!' : 'Review the videos and try again!'}`;
+            quizResult.style.display = 'block';
+        });
+        // Initialize theme based on prefers-color-scheme
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.body.classList.add('dark');
+            themeToggle.textContent = '☀️';
+        } else {
+            document.body.classList.add('light');
+            themeToggle.textContent = '🌙';
+        }
+    </script>
+</p>
+<style type="text/css">
+/* ===== GLOBAL RESPONSIVE & ZOOM FIXES ===== */
+
+/* --- Responsive images --- */
+img {
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+.topic-content img {
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+    cursor: zoom-in;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-radius: 12px;
+}
+.topic-content img:hover {
+    transform: scale(1.02);
+    box-shadow: 0 6px 24px rgba(37,99,235,0.25);
+}
+
+/* --- Responsive iframes --- */
+iframe {
+    max-width: 100%;
+    height: auto;
+    min-height: 280px;
+}
+.youtube-wrapper,
+.youtube-embed-wrapper {
+    position: relative;
+    width: 100%;
+    padding-bottom: 56.25%; /* 16:9 */
+    height: 0;
+    overflow: hidden;
+    border-radius: 12px;
+    margin: 12px auto;
+}
+.youtube-wrapper iframe,
+.youtube-embed-wrapper iframe {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+    border-radius: 12px;
+}
+
+/* --- Responsive tables --- */
+.table-responsive-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 12px 0;
+    border-radius: 10px;
+}
+
+/* --- Responsive iframe containers --- */
+.iframe-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    width: 100%;
+}
+.iframe-container > div {
+    flex: 1 1 300px;
+    min-width: 0;
+}
+.iframe-container iframe {
+    width: 100%;
+    min-height: 300px;
+    aspect-ratio: 16/9;
+}
+
+/* --- Responsive activity containers --- */
+.activity-container,
+.quiz,
+.key-takeaways {
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+/* --- Image tab responsive --- */
+.image-tab {
+    max-width: 100%;
+    box-sizing: border-box;
+}
+.image-tab img {
+    max-width: 100%;
+    height: auto;
+    cursor: zoom-in;
+}
+
+/* --- Audio container responsive --- */
+.audio-container {
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+/* --- Zoom overlay --- */
+.img-zoom-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0,0,0,0.88);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2147483647;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    cursor: zoom-out;
+    padding: 20px;
+    box-sizing: border-box;
+}
+.img-zoom-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+.img-zoom-overlay img {
+    max-width: 95vw;
+    max-height: 90vh;
+    object-fit: contain;
+    border-radius: 12px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    transform: scale(0.92);
+    transition: transform 0.35s cubic-bezier(0.22,1,0.36,1);
+    cursor: zoom-out;
+}
+.img-zoom-overlay.active img {
+    transform: scale(1);
+}
+.img-zoom-close {
+    position: absolute;
+    top: 20px;
+    right: 28px;
+    width: 44px;
+    height: 44px;
+    background: rgba(255,255,255,0.15);
+    border: 2px solid rgba(255,255,255,0.4);
+    border-radius: 50%;
+    color: white;
+    font-size: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    backdrop-filter: blur(4px);
+    z-index: 2147483647;
+}
+.img-zoom-close:hover {
+    background: rgba(255,255,255,0.3);
+    transform: scale(1.1) rotate(90deg);
+}
+
+/* --- Mobile responsive overrides --- */
+@media (max-width: 768px) {
+    body {
+        padding: 0 !important;
+        padding-right: 0 !important;
+        font-size: clamp(15px, 3.8vw, 18px) !important;
+        max-width: 100% !important;
+        margin: 0 auto !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+    }
+    header {
+        width: 95% !important;
+        max-width: 95% !important;
+        border-radius: 0 !important;
+        padding: 16px 10px !important;
+        margin: 0 auto !important;
+        box-sizing: border-box !important;
+    }
+    header h1 {
+        font-size: clamp(1.4em, 5vw, 1.8em) !important;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+    }
+    header h2 {
+        font-size: clamp(1.2em, 4.5vw, 1.5em) !important;
+        word-wrap: break-word;
+    }
+    main {
+        padding: 10px !important;
+        width: 100% !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        box-sizing: border-box !important;
+    }
+    .topic {
+        width: 95% !important;
+        max-width: 95% !important;
+        padding: 14px !important;
+        margin: 10px auto !important;
+        border-radius: 12px !important;
+        box-sizing: border-box !important;
+    }
+    .topic:hover {
+        transform: none !important;
+    }
+    .topic-heading {
+        padding: 8px !important;
+    }
+    .topic-heading:hover {
+        transform: none !important;
+    }
+    .topic-heading h2 {
+        font-size: clamp(1.1em, 4.5vw, 1.4em) !important;
+        word-wrap: break-word;
+    }
+    .topic-content {
+        padding: 0 !important;
+        width: 100% !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        box-sizing: border-box !important;
+    }
+    .topic-content > * {
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+    .topic-content p,
+    .topic-content li,
+    .step-text {
+        font-size: clamp(14px, 3.8vw, 17px) !important;
+        max-width: 100% !important;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+    }
+    .topic-content img {
+        max-width: 100% !important;
+        max-height: none !important;
+        width: 100% !important;
+        height: auto !important;
+        border-radius: 8px !important;
+        margin: 8px 0 !important;
+    }
+    .topic-content h3 {
+        font-size: clamp(1em, 4vw, 1.2em) !important;
+        max-width: 100% !important;
+        padding: 8px 12px !important;
+    }
+    iframe:not(.youtube):not(.youtube-embed) {
+        width: 100% !important;
+        height: 50vw !important;
+        min-height: 220px !important;
+        max-height: 400px !important;
+    }
+    .iframe-container {
+        flex-direction: column !important;
+    }
+    .iframe-container iframe {
+        min-height: 220px !important;
+    }
+    .youtube-wrapper {
+        max-width: 100% !important;
+    }
+    .image-tab {
+        max-width: 100% !important;
+        flex: 1 1 100% !important;
+    }
+    .image-tab img {
+        max-width: 100% !important;
+    }
+    table {
+        display: block;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        font-size: clamp(13px, 3.2vw, 15px) !important;
+    }
+    th, td {
+        padding: 8px !important;
+        font-size: clamp(13px, 3.2vw, 15px) !important;
+        white-space: nowrap;
+    }
+    footer {
+        width: 95% !important;
+        max-width: 95% !important;
+        border-radius: 12px 12px 0 0 !important;
+        font-size: clamp(13px, 3.5vw, 16px) !important;
+        padding: 12px !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+        box-sizing: border-box !important;
+    }
+    .sidebar {
+        z-index: 9999 !important;
+    }
+    #back-to-top {
+        bottom: 75px !important;
+        right: 12px !important;
+        width: 40px !important;
+        height: 40px !important;
+        font-size: 20px !important;
+    }
+    #gustoraFullscreenBtn {
+        width: 48px !important;
+        height: 48px !important;
+        top: 12px !important;
+        right: 12px !important;
+    }
+    #gustoraFullscreenBtn svg {
+        width: 26px !important;
+        height: 26px !important;
+    }
+    #notesBtn {
+        width: 50px !important;
+        height: 50px !important;
+        bottom: 75px !important;
+        left: 12px !important;
+    }
+    #notesBtn img {
+        width: 26px !important;
+        height: 26px !important;
+    }
+    #notesPanel {
+        bottom: 135px !important;
+        left: 8px !important;
+        width: calc(100vw - 16px) !important;
+        max-width: 100% !important;
+    }
+    .audio-container {
+        width: 100% !important;
+        aspect-ratio: 16/9;
+    }
+    .quiz-question {
+        grid-template-columns: 1fr !important;
+    }
+    /* Timeline mobile */
+    .timeline-wrapper {
+        padding: 12px !important;
+        width: 95% !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+        box-sizing: border-box !important;
+    }
+    .timeline-container {
+        padding: 20px 10px 40px 50px !important;
+    }
+    .timeline-line {
+        left: 20px !important;
+    }
+    .timeline-item {
+        width: 100% !important;
+        left: 0 !important;
+        margin: 30px 0 !important;
+    }
+    .timeline-item .timeline-dot {
+        left: -40px !important;
+        right: auto !important;
+    }
+    .timeline-card {
+        padding: 14px !important;
+    }
+    .timeline-card::before {
+        display: none !important;
+    }
+    .timeline-card h2 {
+        font-size: 1.2rem !important;
+    }
+    .subtopic {
+        font-size: 0.85rem !important;
+    }
+    /* Video player responsive */
+    #video-player {
+        max-width: 100% !important;
+        padding: 0 !important;
+    }
+    #video-player iframe {
+        width: 100% !important;
+        aspect-ratio: 16/9;
+    }
+    .theme-table {
+        max-width: 100% !important;
+    }
+    .key-takeaways {
+        padding: 12px !important;
+    }
+    .scroll-toggle {
+        width: 100% !important;
+        font-size: clamp(14px, 3.5vw, 16px) !important;
+        padding: 10px 16px !important;
+    }
+    .activity-container {
+        max-width: 100% !important;
+    }
+    .emoji-bg {
+        display: none !important;
+    }
+}
+
+@media (max-width: 480px) {
+    header h1 {
+        font-size: clamp(1.2em, 5vw, 1.5em) !important;
+    }
+    header h2 {
+        font-size: clamp(1em, 4vw, 1.3em) !important;
+    }
+    .topic-heading h2 {
+        font-size: clamp(1em, 4vw, 1.2em) !important;
+    }
+    th, td {
+        padding: 6px 4px !important;
+        font-size: clamp(12px, 3vw, 14px) !important;
+    }
+}
+</style>
+<div class="img-zoom-overlay" id="imgZoomOverlay">
+    <button class="img-zoom-close" id="imgZoomClose">&times;</button>
+    <img id="imgZoomImage" src="" alt="Zoomed image" />
+</div>
+<script>
+(function(){
+    var overlay = document.getElementById('imgZoomOverlay');
+    var zoomImg = document.getElementById('imgZoomImage');
+    var closeBtn = document.getElementById('imgZoomClose');
+    
+    // Attach click to all content images and image-tab images
+    function attachZoom() {
+        var imgs = document.querySelectorAll('.topic-content img, .image-tab img, .theme-table');
+        imgs.forEach(function(img) {
+            if (img.dataset.zoomBound) return;
+            img.dataset.zoomBound = 'true';
+            img.style.cursor = 'zoom-in';
+            img.addEventListener('click', function(e) {
+                e.stopPropagation();
+                zoomImg.src = this.src;
+                overlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+        });
+    }
+    
+    function closeZoom() {
+        overlay.classList.remove('active');
+        document.body.style.overflow = '';
+        setTimeout(function(){ zoomImg.src = ''; }, 300);
+    }
+    
+    overlay.addEventListener('click', closeZoom);
+    closeBtn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        closeZoom();
+    });
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') closeZoom();
+    });
+    
+    // Run on load and observe for dynamic content
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', attachZoom);
+    } else {
+        attachZoom();
+    }
+    // Also run after a short delay for dynamically loaded content
+    setTimeout(attachZoom, 1000);
+    setTimeout(attachZoom, 3000);
+})();
+</script>

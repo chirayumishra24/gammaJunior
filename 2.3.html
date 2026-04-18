@@ -1,0 +1,1454 @@
+﻿<div>
+    <div>
+        <div>
+            <div>
+                <meta charset="UTF-8">
+                <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            </div>
+        </div>
+    </div>
+</div>
+<title></title>
+<style type="text/css">
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        background: linear-gradient(180deg, #cce5ff, #fff);
+        color: #0f172a;
+        padding-right: 40px;
+        transition: background .3s, color .3s;
+        overflow-x: hidden;
+        font-size: clamp(18px, 1.5vw, 22px);
+        max-width: 1600px;
+        margin: auto;
+    }
+
+    body.dark {
+        background: linear-gradient(180deg, #1e293b, #334155);
+        color: #e2e8f0;
+    }
+
+    .emoji-bg {
+        position: absolute;
+        font-size: clamp(30px, 2.5vw, 44px);
+        opacity: .4;
+        color: #2563eb;
+        pointer-events: none;
+        z-index: -1;
+        animation: float-rotate 15s infinite ease-in-out;
+    }
+
+    .emoji-bg.dark {
+        opacity: .5;
+        color: #94a3b8;
+    }
+
+    .emoji-bg:nth-child(1) {
+        top: 5%;
+        left: 2%;
+        animation-delay: 0s
+    }
+
+    .emoji-bg:nth-child(2) {
+        top: 15%;
+        left: 5%;
+        animation-delay: -1s
+    }
+
+    .emoji-bg:nth-child(3) {
+        top: 25%;
+        left: 8%;
+        animation-delay: -2s
+    }
+
+    .emoji-bg:nth-child(4) {
+        top: 35%;
+        left: 3%;
+        animation-delay: -3s
+    }
+
+    .emoji-bg:nth-child(5) {
+        top: 45%;
+        left: 6%;
+        animation-delay: -4s
+    }
+
+    .emoji-bg:nth-child(6) {
+        top: 55%;
+        left: 4%;
+        animation-delay: -5s
+    }
+
+    .emoji-bg:nth-child(7) {
+        top: 65%;
+        left: 7%;
+        animation-delay: -6s
+    }
+
+    .emoji-bg:nth-child(8) {
+        top: 75%;
+        left: 2%;
+        animation-delay: -7s
+    }
+
+    .emoji-bg:nth-child(9) {
+        top: 10%;
+        left: 92%;
+        animation-delay: -8s
+    }
+
+    .emoji-bg:nth-child(10) {
+        top: 20%;
+        left: 95%;
+        animation-delay: -9s
+    }
+
+    .emoji-bg:nth-child(11) {
+        top: 30%;
+        left: 90%;
+        animation-delay: -10s
+    }
+
+    .emoji-bg:nth-child(12) {
+        top: 40%;
+        left: 93%;
+        animation-delay: -11s
+    }
+
+    .emoji-bg:nth-child(13) {
+        top: 50%;
+        left: 91%;
+        animation-delay: -12s
+    }
+
+    .emoji-bg:nth-child(14) {
+        top: 60%;
+        left: 94%;
+        animation-delay: -13s
+    }
+
+    .emoji-bg:nth-child(15) {
+        top: 70%;
+        left: 92%;
+        animation-delay: -14s
+    }
+
+    .emoji-bg:nth-child(16) {
+        top: 80%;
+        left: 90%;
+        animation-delay: -15s
+    }
+
+    .emoji-bg:nth-child(17) {
+        top: 85%;
+        left: 5%;
+        animation-delay: -16s
+    }
+
+    .emoji-bg:nth-child(18) {
+        top: 90%;
+        left: 10%;
+        animation-delay: -17s
+    }
+
+    .emoji-bg:nth-child(19) {
+        top: 12%;
+        left: 88%;
+        animation-delay: -18s
+    }
+
+    .emoji-bg:nth-child(20) {
+        top: 22%;
+        left: 85%;
+        animation-delay: -19s
+    }
+
+    .emoji-bg:nth-child(21) {
+        top: 32%;
+        left: 87%;
+        animation-delay: -20s
+    }
+
+    .emoji-bg:nth-child(22) {
+        top: 42%;
+        left: 89%;
+        animation-delay: -16s
+    }
+
+    .emoji-bg:nth-child(23) {
+        top: 52%;
+        left: 93%;
+        animation-delay: -17s
+    }
+
+    .emoji-bg:nth-child(24) {
+        top: 62%;
+        left: 91%;
+        animation-delay: -18s
+    }
+
+    .emoji-bg:nth-child(25) {
+        top: 72%;
+        left: 95%;
+        animation-delay: -19s
+    }
+
+    @keyframes float-rotate {
+        0% {
+            transform: translateY(0) rotate(0deg)
+        }
+
+        50% {
+            transform: translateY(-30px) rotate(15deg)
+        }
+
+        100% {
+            transform: translateY(0) rotate(0deg)
+        }
+    }
+
+    .sidebar {
+        position: fixed;
+        top: 25%;
+        right: 0;
+        width: 30px;
+        height: 50%;
+        background: transparent;
+        border: 2px solid #2563eb;
+        border-radius: 5px;
+        box-shadow: -2px 0 5px rgba(0, 0, 0, .1);
+        z-index: 100;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding-top: 10px;
+    }
+
+    .sidebar.dark {
+        border-color: #1e40af;
+    }
+
+    .progress-bar {
+        width: 8px;
+        height: calc(100% - 60px);
+        background: #e2e8f0;
+        border-radius: 5px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .progress-bar.dark {
+        background: #475569;
+    }
+
+    .progress-fill {
+        width: 100%;
+        height: 0;
+        background: #34d399;
+        border-radius: 5px;
+        position: absolute;
+        bottom: 0;
+        transition: height .5s ease;
+    }
+
+    #theme-toggle {
+        background: #ffda6a;
+        color: #0f172a;
+        border: none;
+        border-radius: 15px;
+        padding: 5px;
+        margin-top: 10px;
+        cursor: pointer;
+        width: clamp(24px, 2vw, 28px);
+        height: clamp(24px, 2vw, 28px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    #theme-toggle.dark {
+        background: #475569;
+        color: #e2e8f0;
+    }
+
+    header {
+        background: #2563eb;
+        color: white;
+        padding: clamp(20px, 2vw, 24px) 0;
+        text-align: center;
+        width: 95%;
+        max-width: 1800px;
+        margin: auto;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, .2);
+    }
+
+    header.dark {
+        background: #1e40af;
+    }
+
+    header h2 {
+        margin: 5px 0;
+        font-size: clamp(48px, 3vw, 56px);
+        color: #ffda6a;
+    }
+
+    main {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: clamp(20px, 2vw, 24px);
+    }
+
+    .topic {
+        background: white;
+        margin: clamp(20px, 2vw, 24px) 0;
+        padding: clamp(20px, 2vw, 24px);
+        border-radius: 16px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, .1);
+        max-width: 1800px;
+        width: 95%;
+        opacity: 1;
+        transform: translateY(0);
+        transition: opacity .6s, transform .6s;
+    }
+
+    .topic.dark {
+        background: #334155;
+        color: #e2e8f0;
+    }
+
+    .topic-heading {
+        background: #dbeafe;
+        border: 2px solid #2563eb;
+        border-radius: 8px;
+        padding: 10px;
+        text-align: center;
+        margin-bottom: 15px;
+    }
+
+    .topic-heading.dark {
+        background: #1e293b;
+        border-color: #60a5fa;
+    }
+
+    .topic-heading h2 {
+        margin: 0;
+        color: #2563eb;
+        font-size: clamp(24px, 2.5vw, 36px);
+    }
+
+    .dark .topic-heading h2 {
+        color: #60a5fa;
+    }
+
+    .topic-content {
+        padding: 0 10px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .topic-content p {
+        font-size: clamp(18px, 1.5vw, 22px);
+        text-align: center;
+        margin: 10px 0;
+    }
+
+    .image-tab {
+        width: 100%;
+        max-width: min(800px, 80vw);
+        background: #e0f2fe;
+        border: 2px solid #2563eb;
+        border-radius: 12px;
+        padding: clamp(10px, 1.5vw, 15px);
+        margin: clamp(12px, 1.5vw, 15px) auto;
+        text-align: center;
+        display: none;
+        overflow: visible;
+        box-shadow: 0 6px 15px rgba(0, 0, 0, .2);
+    }
+
+    .image-tab.light {
+        display: block;
+    }
+
+    .dark .image-tab.light {
+        display: none;
+    }
+
+    .dark .image-tab.dark {
+        display: block;
+    }
+
+    .dark .image-tab {
+        background: #2d3748;
+        border-color: #60a5fa;
+    }
+
+    .image-tab img {
+        width: 100%;
+        max-width: min(1350px, 94vw);
+        height: auto;
+        min-height: 420px;
+        object-fit: contain;
+        border-radius: 10px;
+        background: #f8fafc;
+        display: block;
+        margin: 10px auto;
+    }
+
+    .image-tab p {
+        font-size: clamp(16px, 1.6vw, 18px);
+        margin: 8px 0;
+    }
+
+    .youtube-embed {
+        width: 100%;
+        max-width: clamp(280px, 75vw, 1600px);
+        aspect-ratio: 16/9;
+        border: 2px solid #2563eb;
+        border-radius: 10px;
+        margin: clamp(20px, 2vw, 24px) auto;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, .2);
+    }
+
+    .dark .youtube-embed {
+        border-color: #60a5fa;
+    }
+
+    footer {
+        background: #2563eb;
+        color: white;
+        text-align: center;
+        padding: clamp(15px, 1.5vw, 18px);
+        margin-top: clamp(40px, 3vw, 48px);
+        border-radius: 20px 20px 0 0;
+        font-size: clamp(18px, 1.5vw, 22px);
+        box-shadow: 0 -4px 10px rgba(0, 0, 0, .2);
+        width: 95%;
+        max-width: 1800px;
+        margin: auto;
+    }
+
+    footer.dark {
+        background: #1e40af;
+    }
+
+    #back-to-top {
+        position: fixed;
+        bottom: 20px;
+        right: clamp(40px, 3vw, 60px);
+        background: #2563eb;
+        color: white;
+        border: none;
+        border-radius: 50%;
+        width: clamp(40px, 3.5vw, 60px);
+        height: clamp(40px, 3.5vw, 60px);
+        font-size: clamp(20px, 1.8vw, 26px);
+        cursor: pointer;
+        display: none;
+        z-index: 1000;
+    }
+
+    .dark #back-to-top {
+        background: #60a5fa;
+    }
+
+    @media(max-width:600px) {
+        body {
+            padding-right: 0;
+        }
+
+        .sidebar {
+            width: 100%;
+            height: 60px;
+            top: auto;
+            bottom: 0;
+            background: #2563eb;
+            flex-direction: row;
+            gap: 20px;
+        }
+
+        .sidebar.dark {
+            background: #1e40af;
+        }
+
+        .progress-bar {
+            width: 40%;
+            height: 10px;
+        }
+
+        .progress-fill {
+            width: 0;
+            height: 100%;
+            bottom: auto;
+            left: 0;
+            transition: width .5s;
+        }
+
+        .image-tab img {
+            min-height: 380px;
+        }
+    }
+</style>
+<div class="emoji-bg">✨</div>
+
+<div class="emoji-bg">🌟</div>
+
+<div class="emoji-bg">⚡️</div>
+
+<div class="emoji-bg">🚀</div>
+
+<div class="emoji-bg">🎉</div>
+
+<div class="emoji-bg">🪄</div>
+
+<div class="emoji-bg">🌈</div>
+
+<div class="emoji-bg">🔥</div>
+
+<div class="emoji-bg">💡</div>
+
+<div class="emoji-bg">🎨</div>
+
+<div class="emoji-bg">🦄</div>
+
+<div class="emoji-bg">🌍</div>
+
+<div class="emoji-bg">🎈</div>
+
+<div class="emoji-bg">🌊</div>
+
+<div class="emoji-bg">🌟</div>
+
+<div class="emoji-bg">✨</div>
+
+<div class="emoji-bg">⚡️</div>
+
+<div class="emoji-bg">🚀</div>
+
+<div class="emoji-bg">🎉</div>
+
+<div class="emoji-bg">🪄</div>
+
+<div class="emoji-bg">🌈</div>
+
+<div class="emoji-bg">🔥</div>
+
+<div class="emoji-bg">💡</div>
+
+<div class="emoji-bg">🎨</div>
+
+<div class="emoji-bg">🦄</div>
+
+<div class="sidebar">
+    <div class="progress-bar">
+        <div class="progress-fill" id="progress-fill">&nbsp;</div>
+    </div>
+    <button id="theme-toggle">🌙</button>
+</div>
+<!-- GUSTORA THEMED FULLSCREEN BUTTON -->
+
+<div id="gustoraFullscreenBtn"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+        stroke-width="2.6" viewbox="0 0 24 24">
+        <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
+    </svg></div>
+<style type="text/css">
+    #gustoraFullscreenBtn {
+        position: fixed;
+        top: 24px;
+        right: 24px;
+        z-index: 99999;
+        width: 68px;
+        height: 68px;
+        background: linear-gradient(135deg, var(--brand-gold), #c9a100);
+        border: 4px solid white;
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow:
+            0 10px 30px rgba(170, 138, 0, 0.5),
+            0 0 30px rgba(255, 215, 0, 0.4),
+            inset 0 0 20px rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+        animation: gentlePulse 4s infinite ease-in-out;
+    }
+
+    #gustoraFullscreenBtn:hover {
+        transform: scale(1.18) rotate(8deg);
+        box-shadow:
+            0 20px 50px rgba(170, 138, 0, 0.7),
+            0 0 50px var(--glow-gold),
+            0 0 60px var(--glow-red);
+        border-color: var(--brand-red);
+    }
+
+    #gustoraFullscreenBtn svg {
+        width: 38px;
+        height: 38px;
+        stroke: #000;
+        filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+    }
+
+    /* Subtle floating + sauce-red glow on hover */
+    @keyframes gentlePulse {
+
+        0%,
+        100% {
+            box-shadow: 0 10px 30px rgba(170, 138, 0, 0.5), 0 0 30px rgba(255, 215, 0, 0.4), inset 0 0 20px rgba(255, 255, 255, 0.4);
+        }
+
+        50% {
+            box-shadow: 0 15px 40px rgba(170, 138, 0, 0.6), 0 0 40px rgba(225, 37, 27, 0.3), inset 0 0 25px rgba(255, 255, 255, 0.5);
+        }
+    }
+
+    /* Optional: tiny pasta particle burst when entering fullscreen */
+    #gustoraFullscreenBtn:active {
+        transform: scale(0.95);
+    }
+</style>
+<script>
+    // Gustora-themed Fullscreen Toggle (works on all modern browsers + mobile)
+    document.getElementById('gustoraFullscreenBtn').addEventListener('click', () => {
+        if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen?.() ||
+                document.documentElement.webkitRequestFullscreen?.() ||
+                document.documentElement.msRequestFullscreen?.();
+        } else {
+            document.exitFullscreen?.() ||
+                document.webkitExitFullscreen?.() ||
+                document.msExitFullscreen?.();
+        }
+    });
+</script>
+<header>
+    <h2><strong>Chapter 3: Publish and Preview</strong></h2>
+</header>
+<!-- NOTES BUTTON (BOTTOM LEFT) -->
+
+<p><button aria-label="Notes" id="notesBtn"><img alt="Notes"
+            src="https://login.skillizee.io/s/articles/6971c474348e12598d489e16/images/notes.png" /></button><!-- NOTES PANEL --></p>
+
+<div class="hidden" id="notesPanel"><!-- Header -->
+    <div class="notes-header"><img alt="Note Icon" src="https://login.skillizee.io/s/articles/6971c474348e12598d489e16/images/notes.png" />
+        <span>My Notes</span><button id="closeNotes">✕</button></div>
+    <!-- Text Area --><textarea id="notesArea" placeholder="Please enter notes here"></textarea><!-- Actions -->
+
+    <div class="notes-actions"><button id="downloadNotes">Download</button><button id="clearNotes">Clear</button></div>
+</div>
+<style type="text/css">
+    /* NOTES BUTTON */
+    #notesBtn {
+        position: fixed;
+        bottom: 24px;
+        left: 24px;
+        z-index: 2147483647;
+        width: 68px;
+        height: 68px;
+        border-radius: 50%;
+        background: white;
+        border: 4px solid #2563eb;
+        box-shadow:
+            0 10px 30px rgba(37, 99, 235, 0.5),
+            0 0 30px rgba(255, 218, 106, 0.7);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.35s ease;
+    }
+
+    #notesBtn:hover {
+        transform: scale(1.15) rotate(-6deg);
+        box-shadow:
+            0 15px 45px rgba(37, 99, 235, 0.7),
+            0 0 50px rgba(255, 218, 106, 0.9);
+    }
+
+    #notesBtn img {
+        width: 34px;
+        height: 34px;
+    }
+
+    /* NOTES PANEL */
+    #notesPanel {
+        position: fixed;
+        bottom: 110px;
+        left: 24px;
+        width: 360px;
+        max-width: 90vw;
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(14px);
+        border-radius: 18px;
+        border: 3px solid #2563eb;
+        box-shadow: 0 20px 60px rgba(37, 99, 235, 0.35);
+        z-index: 2147483647;
+        display: flex;
+        flex-direction: column;
+        animation: slideUp 0.35s ease;
+    }
+
+    body.dark #notesPanel {
+        background: rgba(51, 65, 85, 0.95);
+        border-color: #60a5fa;
+    }
+
+    /* Header */
+    .notes-header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 14px 16px;
+        border-bottom: 2px solid rgba(37, 99, 235, 0.3);
+        font-weight: 700;
+        color: #2563eb;
+    }
+
+    body.dark .notes-header {
+        color: #93c5fd;
+    }
+
+    .notes-header img {
+        width: 28px;
+        height: 28px;
+    }
+
+    #closeNotes {
+        margin-left: auto;
+        background: none;
+        border: none;
+        font-size: 20px;
+        cursor: pointer;
+        color: inherit;
+    }
+
+    /* Textarea */
+    #notesArea {
+        min-height: 180px;
+        padding: 16px;
+        border: none;
+        resize: none;
+        font-size: 18px;
+        background: transparent;
+        color: #0f172a;
+        outline: none;
+    }
+
+    body.dark #notesArea {
+        color: #e2e8f0;
+    }
+
+    /* Actions */
+    .notes-actions {
+        display: flex;
+        gap: 12px;
+        padding: 14px 16px;
+        border-top: 2px solid rgba(37, 99, 235, 0.3);
+    }
+
+    .notes-actions button {
+        flex: 1;
+        padding: 10px;
+        border-radius: 10px;
+        border: none;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.25s ease;
+    }
+
+    #downloadNotes {
+        background: #34d399;
+        color: #064e3b;
+    }
+
+    #downloadNotes:hover {
+        background: #10b981;
+    }
+
+    #clearNotes {
+        background: #f87171;
+        color: #7f1d1d;
+    }
+
+    #clearNotes:hover {
+        background: #ef4444;
+    }
+
+    /* Animation */
+    @keyframes slideUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px) scale(0.95);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+
+    .hidden {
+        display: none !important;
+    }
+</style>
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const notesBtn = document.getElementById("notesBtn");
+        const notesPanel = document.getElementById("notesPanel");
+        const closeNotes = document.getElementById("closeNotes");
+        const notesArea = document.getElementById("notesArea");
+        const clearBtn = document.getElementById("clearNotes");
+        const downloadBtn = document.getElementById("downloadNotes");
+
+        /* 🔥 Escape stacking contexts */
+        document.body.appendChild(notesPanel);
+
+        const STORAGE_KEY = "web_wonders_notes";
+
+        notesArea.value = localStorage.getItem(STORAGE_KEY) || "";
+
+        notesBtn.addEventListener("click", () => {
+            notesPanel.classList.toggle("hidden");
+        });
+
+        closeNotes.addEventListener("click", () => {
+            notesPanel.classList.add("hidden");
+        });
+
+        notesArea.addEventListener("input", () => {
+            localStorage.setItem(STORAGE_KEY, notesArea.value);
+        });
+
+        clearBtn.addEventListener("click", () => {
+            if (confirm("Clear all notes?")) {
+                notesArea.value = "";
+                localStorage.removeItem(STORAGE_KEY);
+            }
+        });
+
+        downloadBtn.addEventListener("click", () => {
+            const blob = new Blob([notesArea.value], { type: "text/plain" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "web-wonders-notes.txt";
+            a.click();
+            URL.revokeObjectURL(url);
+        });
+    });
+</script>
+<main>
+    <div class="topic">
+        <div class="topic-heading">
+            <h2>Buy a New Domain</h2>
+        </div>
+
+        <div class="topic-content">
+            <p>Learn how to purchase a custom domain to give your website a unique address.</p>
+
+            <div class="image-tab light"><img alt="Domain purchase"
+                    src="https://login.skillizee.io/s/articles/68e5e72316d17567e0dff2d5/images/image-20251015110440-1.png" />
+                <p>Domain purchase interface in Gamma.</p>
+            </div>
+
+            <div class="image-tab dark"><img alt="Domain purchase"
+                    src="https://login.skillizee.io/s/articles/68e5e72316d17567e0dff2d5/images/image-20251015110440-1.png" />
+                <p>Domain purchase interface in Gamma.</p>
+            </div>
+
+            <p>Follow the steps in Gamma to connect your domain and make your site professional.</p>
+            <iframe allowfullscreen="" class="youtube-embed"
+                src="https://www.youtube.com/embed/EoPuzD2SUBs?rel=0"></iframe>
+        </div>
+    </div>
+
+    <div class="topic">
+        <div class="topic-heading">
+            <h2>Settings</h2>
+        </div>
+
+        <div class="topic-content">
+            <p>Customize your website&rsquo;s settings to optimize performance and user experience.</p>
+            <iframe allowfullscreen="" class="youtube-embed"
+                src="https://www.youtube.com/embed/3QyFHsxGMjU?rel=0"></iframe>
+        </div>
+    </div>
+
+    <div class="topic">
+        <div class="topic-heading">
+            <h2>Publish</h2>
+        </div>
+
+        <div class="topic-content">
+            <p>Make your website live by publishing it through Gamma&rsquo;s easy-to-use interface.</p>
+
+            <div class="image-tab light"><img alt="Publish interface"
+                    src="https://login.skillizee.io/s/articles/68ede58f5af38d6a78dbfb1c/images/image-20251015110759-1.png" />
+                <p>Publish interface in Gamma.</p>
+            </div>
+
+            <div class="image-tab dark"><img alt="Publish interface"
+                    src="https://login.skillizee.io/s/articles/68ede58f5af38d6a78dbfb1c/images/image-20251015110759-1.png" />
+                <p>Publish interface in Gamma.</p>
+            </div>
+            <iframe allowfullscreen="" class="youtube-embed"
+                src="https://www.youtube.com/embed/DXJyGGwWibw?rel=0"></iframe>
+        </div>
+    </div>
+
+    <div class="topic">
+        <div class="topic-heading">
+            <h2>Design and Edit Presentations</h2>
+        </div>
+
+        <div class="topic-content">
+            <p>Use Gamma&rsquo;s AI tools to create and edit stunning presentations quickly.</p>
+            <iframe allowfullscreen="" class="youtube-embed"
+                src="https://www.youtube.com/embed/csEVzUwR2e8?rel=0"></iframe>
+        </div>
+    </div>
+
+    <div class="topic">
+        <div class="topic-heading">
+            <h2>Final Website Showcase</h2>
+        </div>
+
+        <div class="topic-content">
+            <p>Explore a completed website created with Gamma to see what&rsquo;s possible!</p>
+            <button onclick="window.open('https://explore-the-cosmos-nknmrim.gamma.site/', '_blank')"
+                style="background:#34d399;color:#065f46;padding:14px 28px;border:none;border-radius:12px;cursor:pointer;font-size:20px;margin:30px auto;display:block;">Visit
+                Final Website! 🌟</button>
+        </div>
+        <!-- Added generous top margin for clear separation -->
+
+        <div style="position:relative;width:100%;padding-top:56.25%;padding-bottom:3rem;margin-top:50px;"><iframe
+                allowfullscreen="" src="https://explore-the-cosmos-nknmrim.gamma.site/"
+                style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;"></iframe></div>
+    </div>
+</main>
+
+<footer>
+    <p>Great job exploring AI website creation today! Keep learning and building!</p>
+
+    <p>SkilliZee&rsquo;s Virtual Skill Based Project Learning</p>
+</footer>
+
+<p><button id="back-to-top">&uarr;</button>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const toggle = document.getElementById("theme-toggle");
+            const body = document.body;
+            const fill = document.getElementById("progress-fill");
+
+            // Theme Toggle
+            toggle.onclick = () => {
+                body.classList.toggle("dark");
+                document.querySelectorAll(".sidebar,header,.topic,.topic-heading,footer,#back-to-top,.image-tab,.youtube-embed,.emoji-bg").forEach(e => e.classList.toggle("dark"));
+                toggle.classList.toggle("dark");
+                toggle.textContent = body.classList.contains("dark") ? "☀️" : "🌙";
+                localStorage.setItem("theme", body.classList.contains("dark") ? "dark" : "light");
+            };
+            if (localStorage.getItem("theme") === "dark" || (!localStorage.getItem("theme") && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+                body.classList.add("dark");
+                document.querySelectorAll(".sidebar,header,.topic,.topic-heading,footer,#back-to-top,.image-tab,.youtube-embed,.emoji-bg").forEach(e => e.classList.add("dark"));
+                toggle.classList.add("dark");
+                toggle.textContent = "☀️";
+            }
+
+            // Progress Bar
+            function updateProgress() {
+                const scrolled = (window.scrollY || document.documentElement.scrollTop) / (document.documentElement.scrollHeight - document.documentElement.clientHeight) * 100 || 0;
+                if (window.innerWidth <= 600) {
+                    fill.style.width = scrolled + "%";
+                    fill.style.height = "100%";
+                } else {
+                    fill.style.height = scrolled + "%";
+                    fill.style.width = "100%";
+                }
+            }
+            window.addEventListener("scroll", updateProgress);
+            window.addEventListener("resize", updateProgress);
+            updateProgress();
+
+            // Back to Top Button
+            const btn = document.getElementById("back-to-top");
+            window.addEventListener("scroll", () => btn.style.display = window.scrollY > 300 ? "block" : "none");
+            btn.onclick = () => window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+    </script>
+</p>
+<style type="text/css">
+/* ===== GLOBAL RESPONSIVE & ZOOM FIXES ===== */
+
+/* --- Responsive images --- */
+img {
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+.topic-content img {
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+    cursor: zoom-in;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-radius: 12px;
+}
+.topic-content img:hover {
+    transform: scale(1.02);
+    box-shadow: 0 6px 24px rgba(37,99,235,0.25);
+}
+
+/* --- Responsive iframes --- */
+iframe {
+    max-width: 100%;
+    height: auto;
+    min-height: 280px;
+}
+.youtube-wrapper,
+.youtube-embed-wrapper {
+    position: relative;
+    width: 100%;
+    padding-bottom: 56.25%; /* 16:9 */
+    height: 0;
+    overflow: hidden;
+    border-radius: 12px;
+    margin: 12px auto;
+}
+.youtube-wrapper iframe,
+.youtube-embed-wrapper iframe {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+    border-radius: 12px;
+}
+
+/* --- Responsive tables --- */
+.table-responsive-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 12px 0;
+    border-radius: 10px;
+}
+
+/* --- Responsive iframe containers --- */
+.iframe-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    width: 100%;
+}
+.iframe-container > div {
+    flex: 1 1 300px;
+    min-width: 0;
+}
+.iframe-container iframe {
+    width: 100%;
+    min-height: 300px;
+    aspect-ratio: 16/9;
+}
+
+/* --- Responsive activity containers --- */
+.activity-container,
+.quiz,
+.key-takeaways {
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+/* --- Image tab responsive --- */
+.image-tab {
+    max-width: 100%;
+    box-sizing: border-box;
+}
+.image-tab img {
+    max-width: 100%;
+    height: auto;
+    cursor: zoom-in;
+}
+
+/* --- Audio container responsive --- */
+.audio-container {
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+/* --- Zoom overlay --- */
+.img-zoom-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0,0,0,0.88);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2147483647;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    cursor: zoom-out;
+    padding: 20px;
+    box-sizing: border-box;
+}
+.img-zoom-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+.img-zoom-overlay img {
+    max-width: 95vw;
+    max-height: 90vh;
+    object-fit: contain;
+    border-radius: 12px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    transform: scale(0.92);
+    transition: transform 0.35s cubic-bezier(0.22,1,0.36,1);
+    cursor: zoom-out;
+}
+.img-zoom-overlay.active img {
+    transform: scale(1);
+}
+.img-zoom-close {
+    position: absolute;
+    top: 20px;
+    right: 28px;
+    width: 44px;
+    height: 44px;
+    background: rgba(255,255,255,0.15);
+    border: 2px solid rgba(255,255,255,0.4);
+    border-radius: 50%;
+    color: white;
+    font-size: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    backdrop-filter: blur(4px);
+    z-index: 2147483647;
+}
+.img-zoom-close:hover {
+    background: rgba(255,255,255,0.3);
+    transform: scale(1.1) rotate(90deg);
+}
+
+/* --- Mobile responsive overrides --- */
+@media (max-width: 768px) {
+    body {
+        padding: 0 !important;
+        padding-right: 0 !important;
+        font-size: clamp(15px, 3.8vw, 18px) !important;
+        max-width: 100% !important;
+        margin: 0 auto !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+    }
+    header {
+        width: 95% !important;
+        max-width: 95% !important;
+        border-radius: 0 !important;
+        padding: 16px 10px !important;
+        margin: 0 auto !important;
+        box-sizing: border-box !important;
+    }
+    header h1 {
+        font-size: clamp(1.4em, 5vw, 1.8em) !important;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+    }
+    header h2 {
+        font-size: clamp(1.2em, 4.5vw, 1.5em) !important;
+        word-wrap: break-word;
+    }
+    main {
+        padding: 10px !important;
+        width: 100% !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        box-sizing: border-box !important;
+    }
+    .topic {
+        width: 95% !important;
+        max-width: 95% !important;
+        padding: 14px !important;
+        margin: 10px auto !important;
+        border-radius: 12px !important;
+        box-sizing: border-box !important;
+    }
+    .topic:hover {
+        transform: none !important;
+    }
+    .topic-heading {
+        padding: 8px !important;
+    }
+    .topic-heading:hover {
+        transform: none !important;
+    }
+    .topic-heading h2 {
+        font-size: clamp(1.1em, 4.5vw, 1.4em) !important;
+        word-wrap: break-word;
+    }
+    .topic-content {
+        padding: 0 !important;
+        width: 100% !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        box-sizing: border-box !important;
+    }
+    .topic-content > * {
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+    .topic-content p,
+    .topic-content li,
+    .step-text {
+        font-size: clamp(14px, 3.8vw, 17px) !important;
+        max-width: 100% !important;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+    }
+    .topic-content img {
+        max-width: 100% !important;
+        max-height: none !important;
+        width: 100% !important;
+        height: auto !important;
+        border-radius: 8px !important;
+        margin: 8px 0 !important;
+    }
+    .topic-content h3 {
+        font-size: clamp(1em, 4vw, 1.2em) !important;
+        max-width: 100% !important;
+        padding: 8px 12px !important;
+    }
+    iframe:not(.youtube):not(.youtube-embed) {
+        width: 100% !important;
+        height: 50vw !important;
+        min-height: 220px !important;
+        max-height: 400px !important;
+    }
+    .iframe-container {
+        flex-direction: column !important;
+    }
+    .iframe-container iframe {
+        min-height: 220px !important;
+    }
+    .youtube-wrapper {
+        max-width: 100% !important;
+    }
+    .image-tab {
+        max-width: 100% !important;
+        flex: 1 1 100% !important;
+    }
+    .image-tab img {
+        max-width: 100% !important;
+    }
+    table {
+        display: block;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        font-size: clamp(13px, 3.2vw, 15px) !important;
+    }
+    th, td {
+        padding: 8px !important;
+        font-size: clamp(13px, 3.2vw, 15px) !important;
+        white-space: nowrap;
+    }
+    footer {
+        width: 95% !important;
+        max-width: 95% !important;
+        border-radius: 12px 12px 0 0 !important;
+        font-size: clamp(13px, 3.5vw, 16px) !important;
+        padding: 12px !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+        box-sizing: border-box !important;
+    }
+    .sidebar {
+        z-index: 9999 !important;
+    }
+    #back-to-top {
+        bottom: 75px !important;
+        right: 12px !important;
+        width: 40px !important;
+        height: 40px !important;
+        font-size: 20px !important;
+    }
+    #gustoraFullscreenBtn {
+        width: 48px !important;
+        height: 48px !important;
+        top: 12px !important;
+        right: 12px !important;
+    }
+    #gustoraFullscreenBtn svg {
+        width: 26px !important;
+        height: 26px !important;
+    }
+    #notesBtn {
+        width: 50px !important;
+        height: 50px !important;
+        bottom: 75px !important;
+        left: 12px !important;
+    }
+    #notesBtn img {
+        width: 26px !important;
+        height: 26px !important;
+    }
+    #notesPanel {
+        bottom: 135px !important;
+        left: 8px !important;
+        width: calc(100vw - 16px) !important;
+        max-width: 100% !important;
+    }
+    .audio-container {
+        width: 100% !important;
+        aspect-ratio: 16/9;
+    }
+    .quiz-question {
+        grid-template-columns: 1fr !important;
+    }
+    /* Timeline mobile */
+    .timeline-wrapper {
+        padding: 12px !important;
+        width: 95% !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+        box-sizing: border-box !important;
+    }
+    .timeline-container {
+        padding: 20px 10px 40px 50px !important;
+    }
+    .timeline-line {
+        left: 20px !important;
+    }
+    .timeline-item {
+        width: 100% !important;
+        left: 0 !important;
+        margin: 30px 0 !important;
+    }
+    .timeline-item .timeline-dot {
+        left: -40px !important;
+        right: auto !important;
+    }
+    .timeline-card {
+        padding: 14px !important;
+    }
+    .timeline-card::before {
+        display: none !important;
+    }
+    .timeline-card h2 {
+        font-size: 1.2rem !important;
+    }
+    .subtopic {
+        font-size: 0.85rem !important;
+    }
+    /* Video player responsive */
+    #video-player {
+        max-width: 100% !important;
+        padding: 0 !important;
+    }
+    #video-player iframe {
+        width: 100% !important;
+        aspect-ratio: 16/9;
+    }
+    .theme-table {
+        max-width: 100% !important;
+    }
+    .key-takeaways {
+        padding: 12px !important;
+    }
+    .scroll-toggle {
+        width: 100% !important;
+        font-size: clamp(14px, 3.5vw, 16px) !important;
+        padding: 10px 16px !important;
+    }
+    .activity-container {
+        max-width: 100% !important;
+    }
+    .emoji-bg {
+        display: none !important;
+    }
+}
+
+@media (max-width: 480px) {
+    header h1 {
+        font-size: clamp(1.2em, 5vw, 1.5em) !important;
+    }
+    header h2 {
+        font-size: clamp(1em, 4vw, 1.3em) !important;
+    }
+    .topic-heading h2 {
+        font-size: clamp(1em, 4vw, 1.2em) !important;
+    }
+    th, td {
+        padding: 6px 4px !important;
+        font-size: clamp(12px, 3vw, 14px) !important;
+    }
+}
+</style>
+<div class="img-zoom-overlay" id="imgZoomOverlay">
+    <button class="img-zoom-close" id="imgZoomClose">&times;</button>
+    <img id="imgZoomImage" src="" alt="Zoomed image" />
+</div>
+<script>
+(function(){
+    var overlay = document.getElementById('imgZoomOverlay');
+    var zoomImg = document.getElementById('imgZoomImage');
+    var closeBtn = document.getElementById('imgZoomClose');
+    
+    // Attach click to all content images and image-tab images
+    function attachZoom() {
+        var imgs = document.querySelectorAll('.topic-content img, .image-tab img, .theme-table');
+        imgs.forEach(function(img) {
+            if (img.dataset.zoomBound) return;
+            img.dataset.zoomBound = 'true';
+            img.style.cursor = 'zoom-in';
+            img.addEventListener('click', function(e) {
+                e.stopPropagation();
+                zoomImg.src = this.src;
+                overlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+        });
+    }
+    
+    function closeZoom() {
+        overlay.classList.remove('active');
+        document.body.style.overflow = '';
+        setTimeout(function(){ zoomImg.src = ''; }, 300);
+    }
+    
+    overlay.addEventListener('click', closeZoom);
+    closeBtn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        closeZoom();
+    });
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') closeZoom();
+    });
+    
+    // Run on load and observe for dynamic content
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', attachZoom);
+    } else {
+        attachZoom();
+    }
+    // Also run after a short delay for dynamically loaded content
+    setTimeout(attachZoom, 1000);
+    setTimeout(attachZoom, 3000);
+})();
+</script>
