@@ -1640,7 +1640,14 @@ img {
 iframe {
     max-width: 100%;
     height: auto;
+}
+iframe:not(.youtube-embed) {
     min-height: 280px;
+}
+.youtube-embed {
+    display: block;
+    height: auto;
+    min-height: 0;
 }
 .youtube-wrapper,
 .youtube-embed-wrapper {
